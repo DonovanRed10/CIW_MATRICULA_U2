@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Empresarial Interactivo | Actividad 2.1</title>
+    <!-- Enlace a nuestra hoja de estilos -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Carga de librería jQuery desde servidor oficial (CDN) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <!-- ENCABEZADO DEL PANEL -->
+    <header class="top-bar">
+        <div class="contenedor header-flex">
+            <div>
+                <h1>NexusCorp Analytics</h1>
+                <p class="subtitulo">Panel de Control Empresarial en Tiempo Real</p>
+            </div>
+            <!-- Botón con evento jQuery slideToggle para mostrar/ocultar ayuda -->
+            <button id="btn-ayuda" class="btn-secundario">Guía de Interacción</button>
+        </div>
+    </header>
+
+    <!-- CAJA DESPLEGABLE DE AYUDA (Se controla con jQuery slideToggle) -->
+    <section id="panel-ayuda" class="caja-ayuda" style="display: none;">
+        <div class="contenedor">
+            <h3>¿Cómo interactuar con este Panel de Control?</h3>
+            <ul>
+                <li><strong>Eventos de Mouse (Hover y Click):</strong> Pasa el cursor sobre las barras del gráfico de ventas para ver detalles o haz clic en las pestañas para cambiar de departamento.</li>
+                <li><strong>Eventos de Teclado (Keyup y Keydown):</strong> Escribe en el buscador del inventario para filtrar productos al instante o presiona <code>Enter</code> en el campo de meta para actualizar el objetivo.</li>
+                <li><strong>Efectos jQuery:</strong> Transiciones suaves (<code>fadeIn</code> y <code>slideToggle</code>) al actualizar métricas y desplegar paneles.</li>
+            </ul>
+        </div>
+    </section>
+
+    <main class="contenedor">
+
+        <!-- TARJETAS DE INDICADORES CLAVE (KPIs) -->
+        <section class="kpis-grid" aria-label="Indicadores clave de rendimiento">
+            <article class="kpi-card" data-detalle="Crecimiento del +14.5% respecto al mes anterior.">
+                <span class="kpi-etiqueta">Ventas Totales (Mes)</span>
+                <h2 class="kpi-valor" id="kpi-ventas">$148,500 MXN</h2>
+                <small class="kpi-hint">Pasa el cursor o haz clic para ver detalle</small>
+            </article>
+
+            <article class="kpi-card" data-detalle="3 productos requieren reabastecimiento urgente en almacén.">
+                <span class="kpi-etiqueta">Productos en Inventario</span>
+                <h2 class="kpi-valor" id="kpi-inventario">342 Unidades</h2>
+                <small class="kpi-hint">Pasa el cursor o haz clic para ver detalle</small>
+            </article>
+
+            <article class="kpi-card" data-detalle="Promedio calculado sobre 18 colaboradores activos.">
+                <span class="kpi-etiqueta">Rendimiento del Equipo</span>
+                <h2 class="kpi-valor" id="kpi-rendimiento">92.4%</h2>
+                <small class="kpi-hint">Pasa el cursor o haz clic para ver detalle</small>
+            </article>
+        </section>
+
+        <!-- BANNER DINÁMICO DE DETALLE (Se actualiza con eventos click/hover y fadeIn) -->
+        <div id="visor-detalle" class="banner-info">
+            <strong>Estado del sistema:</strong> Selecciona o pasa el cursor sobre cualquier métrica o barra del gráfico para inspeccionar los datos.
+        </div>
+
+        <!-- NAVEGACIÓN POR PESTAÑAS DE MÓDULOS -->
+        <nav class="tabs-nav" aria-label="Módulos empresariales">
+            <button class="tab-btn activo" data-vista="vista-ventas">1. Ventas y Gráfico</button>
+            <button class="tab-btn" data-vista="vista-inventario">2. Control de Inventario</button>
+            <button class="tab-btn" data-vista="vista-empleados">3. Rendimiento de Empleados</button>
+        </nav>
+
+        <!-- VISTA 1: GRÁFICO INTERACTIVO DE VENTAS -->
+        <section id="vista-ventas" class="modulo-panel">
+            <div class="modulo-header">
+                <h2>Monitoreo de Ventas Semanales</h2>
+                <div class="meta-control">
+                    <label for="input-meta">Fijar nueva meta mensual (presiona Enter):</label>
+                    <input type="text" id="input-meta" placeholder="Ej. $180,000 MXN">
+                    <span id="estado-tecla" class="badge-tecla">Esperando teclado...</span>
+                </div>
+            </div>
+
+            <p class="instruccion">Pasa el ratón (<code>hover</code>) o haz clic (<code>click</code>) sobre cada barra para analizar los ingresos por día:</p>
+
+            <!-- Gráfico de barras hecho con HTML/CSS e interactivo con jQuery -->
+            <div class="grafico-contenedor">
+                <div class="barra-item" data-dia="Lunes" data-monto="$22,400 MXN" data-pedidos="48 pedidos">
+                    <div class="barra-visual" style="height: 55%;"><span>$22.4k</span></div>
+                    <span class="barra-label">Lun</span>
+                </div>
+                <div class="barra-item" data-dia="Martes" data-monto="$28,900 MXN" data-pedidos="61 pedidos">
+                    <div class="barra-visual" style="height: 70%;"><span>$28.9k</span></div>
+                    <span class="barra-label">Mar</span>
+                </div>
+                <div class="barra-item" data-dia="Miércoles" data-monto="$19,500 MXN" data-pedidos="39 pedidos">
+                    <div class="barra-visual" style="height: 48%;"><span>$19.5k</span></div>
+                    <span class="barra-label">Mié</span>
+                </div>
+                <div class="barra-item" data-dia="Jueves" data-monto="$35,200 MXN" data-pedidos="74 pedidos">
+                    <div class="barra-visual" style="height: 85%;"><span>$35.2k</span></div>
+                    <span class="barra-label">Jue</span>
+                </div>
+                <div class="barra-item" data-dia="Viernes" data-monto="$42,500 MXN" data-pedidos="92 pedidos">
+                    <div class="barra-visual" style="height: 100%;"><span>$42.5k</span></div>
+                    <span class="barra-label">Vie</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 2: INVENTARIO CON FILTRO EN TIEMPO REAL (EVENTO KEYUP) -->
+        <section id="vista-inventario" class="modulo-panel" style="display: none;">
+            <div class="modulo-header">
+                <h2>Inventario de Almacén</h2>
+                <input type="text" id="buscador-inventario" class="input-busqueda" placeholder="Escribe para filtrar producto o categoría (keyup)...">
+            </div>
+
+            <div class="tabla-responsiva">
+                <table id="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Existencias</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PRD-101</td>
+                            <td>Laptop Empresarial Pro 15"</td>
+                            <td>Cómputo</td>
+                            <td>45</td>
+                            <td><span class="estado ok">Disponible</span></td>
+                        </tr>
+                        <tr>
+                            <td>PRD-102</td>
+                            <td>Monitor LED 27" 4K</td>
+                            <td>Periféricos</td>
+                            <td>12</td>
+                            <td><span class="estado alerta">Stock Bajo</span></td>
+                        </tr>
+                        <tr>
+                            <td>PRD-103</td>
+                            <td>Teclado Mecánico Inalámbrico</td>
+                            <td>Accesorios</td>
+                            <td>120</td>
+                            <td><span class="estado ok">Disponible</span></td>
+                        </tr>
+                        <tr>
+                            <td>PRD-104</td>
+                            <td>Silla Ergonómica Ejecutiva</td>
+                            <td>Mobiliario</td>
+                            <td>8</td>
+                            <td><span class="estado alerta">Stock Bajo</span></td>
+                        </tr>
+                        <tr>
+                            <td>PRD-105</td>
+                            <td>Docking Station USB-C</td>
+                            <td>Accesorios</td>
+                            <td>157</td>
+                            <td><span class="estado ok">Disponible</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VISTA 3: RENDIMIENTO DE EMPLEADOS -->
+        <section id="vista-empleados" class="modulo-panel" style="display: none;">
+            <div class="modulo-header">
+                <h2>Evaluación de Rendimiento por Colaborador</h2>
+                <button id="btn-simular-datos" class="btn-primario">Actualizar Métricas (jQuery fadeIn)</button>
+            </div>
+
+            <div class="empleados-lista" id="lista-empleados">
+                <div class="empleado-card">
+                    <div>
+                        <h3>Laura Méndez</h3>
+                        <p>Ejecutiva de Ventas Senior</p>
+                    </div>
+                    <div class="progreso-caja">
+                        <div class="progreso-barra" style="width: 96%;">96%</div>
+                    </div>
+                </div>
+
+                <div class="empleado-card">
+                    <div>
+                        <h3>Carlos Hernández</h3>
+                        <p>Coordinador de Logística e Inventario</p>
+                    </div>
+                    <div class="progreso-caja">
+                        <div class="progreso-barra" style="width: 89%;">89%</div>
+                    </div>
+                </div>
+
+                <div class="empleado-card">
+                    <div>
+                        <h3>Sofía Ramírez</h3>
+                        <p>Especialista en Atención a Clientes</p>
+                    </div>
+                    <div class="progreso-caja">
+                        <div class="progreso-barra" style="width: 93%;">93%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="contenedor">
+            <p>&copy; 2026 NexusCorp Analytics | Actividad 2.1 - JavaScript y jQuery</p>
+        </div>
+    </footer>
+
+    <!-- Enlace a nuestro archivo de programación JS/jQuery -->
+    <script src="app.js"></script>
+</body>
+</html>
